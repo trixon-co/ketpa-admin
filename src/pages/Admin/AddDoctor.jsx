@@ -213,15 +213,21 @@ const AddDoctor = () => {
           </div>
           <div>
             <label className="text-sm font-medium">Rating</label>
-            <input
+            <select
               onChange={(e) => setRating(e.target.value)}
               value={rating}
               className="border rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-[#031cfc] outline-none"
-              type="number"
-              placeholder="Rating 1-5"
               required
-            />
+            >
+              <option value="" disabled>Select Rating</option>
+              {[1, 2, 3, 4, 5].map((num) => (
+                <option key={num} value={num}>
+                  {num}
+                </option>
+              ))}
+            </select>
           </div>
+
           <div>
             <label className="text-sm font-medium">Certification ID</label>
             <input
